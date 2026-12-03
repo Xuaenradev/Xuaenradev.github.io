@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arneaux Victor — Portfolio</title>
+<meta name="description" content="Portfolio of Alexander Arneaux: AI workflow tools, browser extensions, and homelab builds. Inglewood, CA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f4ef; --ink:#16161a; --muted:#5d5d66; --line:#dcd8ce;
+    --card:#ffffff; --accent:#1f6f5c; --accent-soft:#e3efe9;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+  a{color:var(--accent)}
+  .wrap{max-width:960px;margin:0 auto;padding:0 24px}
+  nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+  nav .logo{font:700 18px 'Space Grotesk',sans-serif;letter-spacing:-.02em}
+  nav .links a{margin-left:20px;text-decoration:none;color:var(--muted);font-size:14px}
+  nav .links a:hover{color:var(--ink)}
+  .mono{font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
+  h1,h2,h3{font-family:'Space Grotesk',sans-serif;letter-spacing:-.02em;line-height:1.15}
+  .hero{padding:80px 0 64px}
+  .hero h1{font-size:clamp(36px,6vw,58px);max-width:780px;margin:14px 0 20px}
+  .hero p{font-size:19px;color:var(--muted);max-width:640px}
+  .btns{margin-top:32px;display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:12px 22px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px}
+  .btn.primary{background:var(--ink);color:#fff}
+  .btn.ghost{border:1px solid var(--ink);color:var(--ink)}
+  section{padding:64px 0;border-top:1px solid var(--line)}
+  section h2{font-size:34px;margin:10px 0 12px}
+  section .lead{color:var(--muted);max-width:640px;margin-bottom:36px}
+  .grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px;display:flex;flex-direction:column}
+  .card h3{font-size:21px;margin-bottom:4px}
+  .card .sub{font:500 13px 'IBM Plex Mono',monospace;color:var(--muted);margin-bottom:12px}
+  .card p{color:var(--muted);font-size:15px}
+  .card ul{margin:12px 0 0 18px;color:var(--muted);font-size:14px}
+  .card .tags{margin-top:auto;padding-top:16px}
+  .card .link{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line);font-size:14px}
+  .tag{display:inline-block;font:500 12px 'IBM Plex Mono',monospace;background:var(--accent-soft);color:var(--accent);padding:3px 8px;border-radius:4px;margin:6px 6px 0 0}
+  .case{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:32px}
+  .case h3{font-size:24px}
+  .case .meta{color:var(--muted);font-size:14px;margin:6px 0 24px}
+  .case h4{font:500 13px 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.04em;color:var(--accent);margin:22px 0 6px}
+  .case p{max-width:700px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:12px 0 4px}
+  .stat{background:var(--bg);border-radius:10px;padding:20px}
+  .stat .num{font:700 30px 'Space Grotesk',sans-serif}
+  .stat .lbl{font-size:13px;color:var(--muted)}
+  blockquote{border-left:3px solid var(--accent);padding:6px 0 6px 16px;font-style:italic;margin-top:24px;font-size:18px}
+  blockquote span{display:block;font-style:normal;font-size:14px;color:var(--muted);margin-top:4px}
+  .about{display:grid;grid-template-columns:1.3fr 1fr;gap:40px}
+  .about ul{list-style:none}
+  .about li{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+  .about li span{color:var(--muted)}
+  .contact{text-align:center;padding:80px 0}
+  .contact h2{font-size:40px}
+  .contact p{color:var(--muted);margin:12px auto 28px;max-width:520px}
+  footer{padding:24px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px;text-align:center}
+  @media(max-width:720px){.about{grid-template-columns:1fr}nav .links{display:none}.hero{padding:56px 0 40px}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <nav>
+    <div class="logo">Arneaux Victor</div>
+    <div class="links">
+      <a href="#work">Case study</a>
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="mono">Portfolio · Inglewood, CA</div>
+    <h1>I build practical tools with AI.</h1>
+    <p>Business student and aspiring IT and cybersecurity professional. I use AI to build workflow tools for real people, from a small trades company to fellow students to my own homelab.</p>
+    <div class="btns">
+      <a class="btn primary" href="#work">See the case study</a>
+      <a class="btn ghost" href="#projects">View projects</a>
+    </div>
+  </header>
+
+  <!-- CASE STUDY -->
+  <section id="work">
+    <div class="mono">Case study</div>
+    <h2>Cutting paperwork for a local trades company.</h2>
+    <p class="lead">A voice-driven daily report assistant for a small company in Inglewood.</p>
+
+    <div class="case">
+      <h3>Elite Electrical, Inglewood</h3>
+      <div class="meta">Custom GPT · Voice input · Receipt photo upload · Google Sheets</div>
+
+      <h4>The problem</h4>
+      <p>A field worker was losing at least 50 minutes a day writing daily reports by hand. The owner spent 6 hours a week piecing together billing and payroll from texts and loose receipts.</p>
+
+      <h4>What I did</h4>
+      <p>I met with the worker and the owner to learn how they handle their reports, billing, and payroll. Then I built a custom GPT the worker talks to at the end of the day. He describes his tasks and hours by voice and uploads receipt photos. It writes the daily report and logs hours and materials by job site into a shared Google Sheet that totals billing and payroll automatically. I set it up on his phone and trained both of them to use it.</p>
+
+      <h4>What changed</h4>
+      <div class="stats">
+        <div class="stat"><div class="num">50 → 10 min</div><div class="lbl">Time per daily report</div></div>
+        <div class="stat"><div class="num">6 → &lt;1 hr</div><div class="lbl">Weekly billing &amp; payroll prep</div></div>
+      </div>
+
+      <blockquote>"A lot of my time was saved."<span>— Joe, Elite Electrical</span></blockquote>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="mono">Projects</div>
+    <h2>Things I've worked on with AI.</h2>
+    <p class="lead">I build with AI coding agents like Codex and Cursor, and I test AI output for a living, so I know where these tools are reliable and where they break.</p>
+    <!-- Swap each href="#" for the real repo or live link -->
+    <div class="grid">
+      <div class="card">
+        <h3>Sentry</h3>
+        <div class="sub">Fork of Coucou</div>
+        <p>A desktop companion built on top of Coucou, extended into a daily power tool.</p>
+        <ul>
+          <li>Tile manager for arranging windows</li>
+          <li>Keyboard remapping</li>
+          <li>And more, added as I need it</li>
+        </ul>
+        <div class="tags"><span class="tag">macOS</span><span class="tag">Fork</span><span class="tag">Codex</span></div>
+        <div class="link"><a href="#">View project →</a></div>
+      </div>
+      <div class="card">
+        <h3>Swiss</h3>
+        <div class="sub">All-in-one browser extension</div>
+        <p>Combines the simple tools of 25+ browser extensions into one, built to help me and other students stay focused without a cluttered toolbar.</p>
+        <div class="tags"><span class="tag">Browser extension</span><span class="tag">JavaScript</span><span class="tag">Cursor</span></div>
+        <div class="link"><a href="#">View project →</a></div>
+      </div>
+      <div class="card">
+        <h3>Homelab</h3>
+        <div class="sub">Self-hosted infrastructure</div>
+        <p>A self-hosted server setup with Proxmox and remote management that I use to practice IT, networking, and security hands-on.</p>
+        <div class="tags"><span class="tag">Proxmox</span><span class="tag">Linux</span><span class="tag">Networking</span></div>
+        <div class="link"><a href="#">View project →</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about">
+      <div>
+        <div class="mono">About</div>
+        <h2>Hands-on and practical.</h2>
+        <p style="color:var(--muted);margin-top:12px">I'm Arneaux, a business student at El Camino College working toward IT and cybersecurity. I'm from Inglewood, and I like building tools that save people real time. I'd rather build one thing someone actually uses than ten they don't.</p>
+      </div>
+      <ul>
+        <li><b>Based in</b> <span>Inglewood / Lennox, CA</span></li>
+        <li><b>Studying</b> <span>Business, El Camino College</span></li>
+        <li><b>Focus</b> <span>IT &amp; cybersecurity</span></li>
+        <li><b>Work</b> <span>AI evaluation contractor</span></li>
+        <li><b>Builds with</b> <span>ChatGPT, Codex, Cursor</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="mono">Contact</div>
+    <h2>Interested in working with me?</h2>
+    <p>Reach out by email. I'm happy to talk about projects, roles, or ideas.</p>
+    <div class="btns" style="justify-content:center">
+      <a class="btn primary" href="mailto:alexander.arneaux@gmail.com">alexander.arneaux@gmail.com</a>
+      <a class="btn ghost" href="https://github.com/Xuaenradev">GitHub</a>
+    </div>
+  </section>
+</div>
+
+<footer>© 2026 Alexander Arneaux · Inglewood, CA</footer>
+
+</body>
+</html>
